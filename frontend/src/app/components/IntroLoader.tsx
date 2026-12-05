@@ -379,16 +379,17 @@ const APPROACH = [
 
 /* True 3D extrusion: the letter is rebuilt as a stack of slices pushed back
    in Z, so when a block turns in flight its crimson side really turns with
-   it (a text-shadow extrusion is painted flat and cannot). Slices nearer the
-   face are lit brighter, falling to plum-black at the back. */
-const DEPTH = 16;
-const DEPTH_STEP = 0.011; // em per slice → ~0.18em deep
+   it (a text-shadow extrusion is painted flat and cannot). The sides are
+   dark steel, not crimson: a red side read as a red shadow beside each
+   letter. Slices nearer the face are lit brighter, falling to near-black. */
+const DEPTH = 10;
+const DEPTH_STEP = 0.014; // em per slice → ~0.14em deep
 const SLICES = Array.from({ length: DEPTH }, (_, k) => {
   const t = k / (DEPTH - 1);
   const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
   return {
     z: `${-(k + 1) * DEPTH_STEP}em`,
-    color: `rgb(${mix(214, 30)} ${mix(58, 9)} ${mix(74, 16)})`,
+    color: `rgb(${mix(120, 13)} ${mix(112, 7)} ${mix(116, 11)})`,
   };
 });
 
@@ -404,11 +405,14 @@ function Block({ ch, delay, dur, i }: { ch: string; delay: number; dur: number; 
     <motion.span
       className="relative inline-block"
       style={{ transformStyle: "preserve-3d", marginRight: "0.05em" }}
+      /* Shown with `visibility`, not an opacity fade: opacity below 1 makes
+         the browser flatten the 3D slices and rebuild them when it reaches
+         1, which hitched each letter as it appeared. */
       {...gpu(
-        { opacity: 0, ...APPROACH[i % APPROACH.length] },
-        { opacity: 1, x: 0, y: 0, scale: 1, rotateY: 0, rotateX: 0, rotateZ: 0 },
+        { visibility: "hidden", ...APPROACH[i % APPROACH.length] },
+        { visibility: "visible", x: 0, y: 0, scale: 1, rotateY: 0, rotateX: 0, rotateZ: 0 },
       )}
-      transition={{ delay, duration: dur, ease: GLIDE, opacity: { delay, duration: 0.1 } }}
+      transition={{ delay, duration: dur, ease: GLIDE, visibility: { delay, duration: 0 } }}
     >
       {/* The extruded body, back to front. The deepest slice carries the
           soft contact shadow. */}
@@ -504,7 +508,8 @@ function Bokeh() {
             background: b.white
               ? "radial-gradient(circle, rgb(243 238 240 / 0.14), rgb(243 238 240 / 0.05) 60%, transparent 72%)"
               : "radial-gradient(circle, rgb(225 45 60 / 0.26), rgb(225 45 60 / 0.08) 60%, transparent 72%)",
-            filter: "blur(6px)",
+            /* No blur filter: the gradient is already soft, and a blur on
+               a moving layer is re-run every frame. */
           }}
           initial={{ opacity: 0, x: "0vw", y: "0vh" }}
           animate={{ opacity: [0, 1, 0.7, 1], x: `${b.dx}vw`, y: `${b.dy}vh` }}
@@ -1044,9 +1049,9 @@ export default function IntroLoader() {
           }}
           onClick={() => void unlockSound()}
           className="fixed inset-0 z-[90] cursor-pointer overflow-hidden"
-          /* A light grade on the whole frame: a touch more contrast and
-             saturation, as a colourist would push a film. */
-          style={{ background: "#0d070b", filter: "contrast(1.08) saturate(1.1)" }}
+          /* No full-frame colour filter: it made the browser re-filter the
+             whole screen on every frame of the animation. */
+          style={{ background: "#0d070b" }}
         >
           {/* Red haze from the left/top, as in the reference grade. */}
           <div
