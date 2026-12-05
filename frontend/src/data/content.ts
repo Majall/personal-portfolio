@@ -688,7 +688,8 @@ export interface Project {
   tech: string[];
   image: string;
   liveUrl: string | null;
-  githubUrl: string;
+  /** Null for client work whose code is private: the Code button is hidden. */
+  githubUrl: string | null;
 }
 
 export const projects: Project[] = [
@@ -778,6 +779,30 @@ export const projects: Project[] = [
     liveUrl: "https://realtime-chatapp-frontend-f0ce.onrender.com/",
     githubUrl: "https://github.com/Majall/RealTime-ChatApp.git",
   },
+  /* Client work: the repository is private, so there is no Code link. */
+  {
+    id: "random-control",
+    number: "05",
+    titleLead: "RANDOM",
+    titleAccent: "control",
+    description:
+      "A client project: the corporate website and admin dashboard for Random Control, a technology, automation, academy and esports company in Sri Lanka. Visitors browse courses and send inquiries by form or WhatsApp, and the admin manages courses, articles, projects and images without touching code. Next.js front end against an Express and MongoDB REST API, with Cloudinary for media.",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Express.js",
+      "Node.js",
+      "MongoDB",
+      "REST APIs",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Cloudinary",
+    ],
+    image: "/projects/random-control.webp",
+    liveUrl: "https://www.randomcontrol.lk/",
+    githubUrl: null,
+  },
 ];
 
 export const projectsSection = {
@@ -785,7 +810,7 @@ export const projectsSection = {
   index: "04",
   heading: "Things I've",
   headingAccent: "built",
-  note: "Full-stack web projects from my diploma and internship — where the server, database and deployment troubleshooting above came from.",
+  note: "Full-stack web projects from my diploma, internship and client work — where the server, database and deployment troubleshooting above came from.",
   ghostWord: "Work",
   liveLabel: "Live",
   codeLabel: "Code",

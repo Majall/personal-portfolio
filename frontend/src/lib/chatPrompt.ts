@@ -79,7 +79,7 @@ ${projects
     const title = `${project.titleLead} ${project.titleAccent}`;
     const links = [
       project.liveUrl ? `Live: ${project.liveUrl}` : null,
-      `Code: ${project.githubUrl}`,
+      project.githubUrl ? `Code: ${project.githubUrl}` : null,
     ]
       .filter(Boolean)
       .join(" | ");

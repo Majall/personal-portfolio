@@ -150,15 +150,17 @@ const Work: React.FC = () => {
                       </a>
                     )}
 
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-goo
-                      className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 label text-bone transition-colors hover:border-bone"
-                    >
-                      <TextRoll label={projectsSection.codeLabel} />
-                    </a>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-goo
+                        className="group inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 label text-bone transition-colors hover:border-bone"
+                      >
+                        <TextRoll label={projectsSection.codeLabel} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
